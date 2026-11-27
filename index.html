@@ -25,7 +25,7 @@
     <div class="spacer"></div>
 
     <button class="toggle" id="btn-exam" aria-pressed="false" title="Pokaż tylko materiał na sprawdzian">
-      🎯<span class="txt"><span class="lbl">Tylko na mój sprawdzian</span></span>
+      <span class="ico">🎯</span><span class="txt"><span class="lbl">Tylko na mój sprawdzian</span></span>
     </button>
 
     <button class="icon-btn" id="btn-theme" title="Tryb jasny">☀️</button>
@@ -110,37 +110,34 @@
     <p class="sub">Klucz API zostaje zapisany wyłącznie lokalnie w Twojej przeglądarce (localStorage). Nigdzie go nie wysyłamy poza wybranego dostawcę.</p>
 
     <div class="field">
-      <label>Dostawca modelu</label>
-      <div class="radio-row">
-        <label><input type="radio" name="provider" value="gemini" /> Google Gemini</label>
-        <label><input type="radio" name="provider" value="openai" /> Zgodny z OpenAI (Groq / OpenRouter)</label>
-      </div>
-    </div>
-
-    <div class="field">
       <label for="f-key">Klucz API</label>
-      <input id="f-key" type="password" placeholder="wklej swój klucz API…" autocomplete="off" spellcheck="false" />
-      <div class="hint">Klucz do Gemini zdobędziesz w <a href="https://aistudio.google.com/app/apikey" target="_blank" rel="noopener">Google AI Studio</a>. Dla Groq / OpenRouter wklej klucz z ich panelu i ustaw adres endpointu poniżej.</div>
+      <div class="input-row">
+        <input id="f-key" type="password" placeholder="wklej swój klucz API…" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" />
+        <button type="button" class="icon-btn" id="f-show" aria-label="Pokaż / ukryj klucz">👁</button>
+      </div>
+      <div class="hint">Dostawca zostanie rozpoznany automatycznie po kluczu (Gemini, Groq, OpenRouter, OpenAI). Klucz do Gemini zdobędziesz w <a href="https://aistudio.google.com/app/apikey" target="_blank" rel="noopener">Google AI Studio</a>.</div>
     </div>
 
     <div class="field">
-      <label for="f-model">Nazwa modelu</label>
-      <input id="f-model" type="text" list="model-list" placeholder="np. gemini-2.5-flash" autocomplete="off" spellcheck="false" />
-      <datalist id="model-list">
-        <option value="gemini-2.5-flash"></option>
-        <option value="gemini-2.5-pro"></option>
-        <option value="gemini-2.0-flash"></option>
-        <option value="llama-3.3-70b-versatile"></option>
-        <option value="meta-llama/llama-3.3-70b-instruct"></option>
-        <option value="openai/gpt-4o-mini"></option>
-      </datalist>
-      <div class="hint">Możesz wpisać dowolną nazwę modelu obsługiwaną przez wybranego dostawcę.</div>
+      <label for="f-preset">Dostawca modelu</label>
+      <select id="f-preset"></select>
+    </div>
+
+    <div class="field">
+      <label for="f-model-select">Model</label>
+      <div class="input-row">
+        <select id="f-model-select"><option value="auto">🤖 Automatycznie (najlepszy dostępny)</option></select>
+        <button type="button" class="icon-btn" id="f-fetch" aria-label="Odśwież listę modeli" title="Odśwież listę modeli">🔄</button>
+      </div>
+      <input id="f-model" type="text" placeholder="np. gemini-flash-latest" autocomplete="off" autocapitalize="off" spellcheck="false" style="display:none;margin-top:8px" />
+      <div class="status" id="f-status" role="status" aria-live="polite"></div>
+      <div class="hint">Lista pobiera się sama po wklejeniu klucza. „Automatycznie” wybiera najlepszy dostępny model i w razie błędu przełącza się na kolejny.</div>
     </div>
 
     <div class="field" id="row-base">
       <label for="f-base" id="f-base-label">Adres endpointu (Base URL)</label>
-      <input id="f-base" type="text" placeholder="https://api.groq.com/openai/v1" autocomplete="off" spellcheck="false" />
-      <div class="hint">Przykłady: Groq → <code>https://api.groq.com/openai/v1</code> &nbsp;•&nbsp; OpenRouter → <code>https://openrouter.ai/api/v1</code></div>
+      <input id="f-base" type="text" placeholder="https://api.groq.com/openai/v1" autocomplete="off" autocapitalize="off" spellcheck="false" />
+      <div class="hint">Potrzebny tylko dla innego dostawcy zgodnego z OpenAI, np. <code>https://api.groq.com/openai/v1</code></div>
     </div>
 
     <div class="field">
@@ -152,10 +149,10 @@
     </div>
 
     <div class="modal-actions">
-      <button class="icon-btn ghost" id="cancel-settings">Anuluj</button>
-      <button class="icon-btn btn-primary" id="save-settings">Zapisz</button>
+      <button type="button" class="icon-btn ghost" id="cancel-settings">Anuluj</button>
+      <button type="button" class="icon-btn btn-primary" id="save-settings">Zapisz</button>
     </div>
-    <button class="icon-btn" id="close-settings" style="position:absolute;top:14px;right:14px" aria-label="Zamknij">✕</button>
+    <button class="icon-btn modal-x" id="close-settings" aria-label="Zamknij">✕</button>
   </div>
 
   <!-- ============================ SKRYPTY ============================ -->
